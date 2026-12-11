@@ -4,7 +4,9 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
+import Timeline from './components/Timeline';
 import Projects from './components/Projects';
+import ConfidentialResearch from './components/ConfidentialResearch';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { Moon, Sun } from 'lucide-react';
@@ -45,7 +47,9 @@ function App() {
       <About />
       <Skills />
       <Experience />
+      <Timeline />
       <Projects />
+      <ConfidentialResearch />
       <Contact />
       <Footer />
     </div>

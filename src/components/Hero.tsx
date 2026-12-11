@@ -1,6 +1,5 @@
 import { ArrowDown } from 'lucide-react';
-
-const GITHUB_AVATAR = 'https://github.com/karthikeyanV2K.png';
+import profileImg from '../assets/profile.png';
 
 const Hero = () => {
   return (
@@ -38,7 +37,7 @@ const Hero = () => {
           <div className="hidden md:block w-full max-w-md animate-slide-in-right" style={{ animationDelay: '0.8s' }}>
             <div className="aspect-square rounded-full bg-gradient-to-br from-primary-200 to-accent-200 dark:from-primary-800 dark:to-accent-800 shadow-xl p-1">
               <img
-                 src={GITHUB_AVATAR}
+                 src={profileImg}
                  alt="V. V. Karthikeyan"
                  className="rounded-full object-cover w-full h-full"
                 />
