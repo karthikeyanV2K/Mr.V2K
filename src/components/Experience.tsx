@@ -7,41 +7,28 @@ const Experience = () => {
   const workExperience = [
     {
       title: "Founder & CEO",
-      company: "ALL FOR ONE TECH - (AFOT)",
-      period: "2023 - Present",
-      location: "Tamil Nadu, India(Remote)",
+      company: "ALL FOR ONE TECH (AFOT)",
+      period: "2024 - 2026",
+      location: "Tamil Nadu, India (Remote)",
       description: [
-        "Founded a startup focused on AI, cybersecurity, and freelance automation tools.",
-        "Built and deployed secure tools including face authentication systems, phishing detection platforms, and data scrapers.",
-        "Managed freelance project delivery, client relations, and platform development.",
+        "Led product architecture and engineering across communications, data systems, developer tooling, and security research.",
+        "Shipped OverDrive-DB, an embedded multi-model database (disk/memory/vector/time-series/graph/streaming) with multi-language SDKs on npm and PyPI.",
+        "Built Zero-Channel, a peer-to-peer encrypted messaging platform published on the Microsoft Store.",
+        "Built Zero Trust Link (ZTL) as a commercial red-team SaaS product; after the venture wound down, released the stack publicly as open-source pentest tooling.",
+        "Company is no longer operating; work above reflects individually-owned technical output.",
       ],
-      link: "https://afot.in"
-    },
-    {
-      title: "Cybersecurity & AI Project Developer (Freelance/Personal Projects)",
-      period: "2022 – Present",
-      location: "Tamil Nadu, India(Remote)",
-      description: [
-        "Designed Python-based tools for real-time phishing URL detection.",
-        "Developed AI-based facial recognition using OpenCV and live video processing.",
-        "Implemented bash automation and ethical scripts for Linux-based systems.",
-        "Scraped e-commerce sites to analyze product trends and automate comparisons.",
-      ],
-      link: "https://afot.in"
+      link: "https://github.com/ALL-FOR-ONE-TECH"
     }
   ];
 
   const education = [
     {
-      degree: "B.S. in Computer Science",
+      degree: "B.E. Computer Science & Engineering",
       institution: "Panimalar Engineering College",
       period: "2022 - 2026",
       location: "Chennai, India",
       description: [
-        "Graduated with Honors, CGPA: 7.2",
-        "Specialization in Human-Computer Interaction",
-        "Senior Project: Built an accessibility-focused web platform",
-        "Teaching Assistant for Introduction to Web Development",
+        "Coursework alongside independent systems and ML research (df_lite, DELTAKEEP transformer training).",
       ],
     }
   ];
@@ -114,7 +101,7 @@ const Experience = () => {
                     href={job.link} 
                     className="inline-flex items-center text-primary-600 dark:text-primary-400 hover:underline"
                   >
-                    <span>Visit company</span>
+                    <span>View organization on GitHub</span>
                     <ExternalLink className="w-4 h-4 ml-1" />
                   </a>
                 </div>

@@ -9,10 +9,10 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-6 md:mb-0">
             <a href="#home" className="text-2xl font-bold text-white font-heading">
-              AFOT
+              V2K
             </a>
             <p className="mt-2 max-w-md text-gray-400">
-              Building innovative solutions in cybersecurity, AI, and automation.
+              Infrastructure engineering and ML systems research.
             </p>
           </div>
           
@@ -62,7 +62,7 @@ const Footer = () => {
             <span>by V. V. Karthikeyan</span>
           </p>
           <p className="text-sm text-gray-500 mt-2">
-            &copy; {currentYear} ALL FOR ONE TECH. All rights reserved.
+            &copy; {currentYear} V. V. Karthikeyan. All rights reserved.
           </p>
         </div>
       </div>

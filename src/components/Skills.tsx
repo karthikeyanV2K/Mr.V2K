@@ -1,50 +1,26 @@
-import { Code, Shield, Cpu, LineChart } from 'lucide-react';
+import { Code, Cpu, Network, Wrench } from 'lucide-react';
 
 const Skills = () => {
   const skillCategories = [
     {
-      title: "Development",
+      title: "Systems & Languages",
       icon: <Code className="h-6 w-6" />,
-      skills: [
-        { name: "JavaScript", level: 87 },
-        { name: "Python", level: 60 },
-        { name: "React.js", level: 85 },
-        { name: "Node.js", level: 80 },
-        { name: "HTML/CSS", level: 90 },
-      ]
+      skills: ["Rust", "Python", "TypeScript", "JavaScript", "C", "SQL", "Linux", "Windows"]
     },
     {
-      title: "Cybersecurity",
-      icon: <Shield className="h-6 w-6" />,
-      skills: [
-        { name: "Ethical Hacking", level: 85 },
-        { name: "Penetration Testing", level: 80 },
-        { name: "Threat Detection", level: 75 },
-        { name: "Security Tools", level: 85 },
-        { name: "Network Security", level: 80 },
-      ]
-    },
-    {
-      title: "AI & Automation",
+      title: "Model Research",
       icon: <Cpu className="h-6 w-6" />,
-      skills: [
-        { name: "OpenCV", level: 75 },
-        { name: "Scikit-learn", level: 70 },
-        { name: "Web Scraping", level: 85 },
-        { name: "Bash Scripting", level: 50 },
-        { name: "Face Recognition", level: 80 },
-      ]
+      skills: ["PyTorch", "CUDA", "Distributed training", "Transformers", "Retention", "LoRA", "Ablations"]
     },
     {
-      title: "Other Skills",
-      icon: <LineChart className="h-6 w-6" />,
-      skills: [
-        { name: "Git", level: 85 },
-        { name: "Linux", level: 80 },
-        { name: "Blockchain", level: 60 },
-        { name: "Solidity", level: 20 },
-        { name: "Technical Writing", level: 75 },
-      ]
+      title: "Platforms & Networking",
+      icon: <Network className="h-6 w-6" />,
+      skills: ["Node.js", "SQLite", "Docker", "Git", "GitHub Actions", "AWS", "HTTP/WebSocket"]
+    },
+    {
+      title: "Developer Tools",
+      icon: <Wrench className="h-6 w-6" />,
+      skills: ["Tauri", "React", "Terminal UIs", "Cross-platform packaging", "MCP"]
     }
   ];
 
@@ -53,13 +29,13 @@ const Skills = () => {
       <div className="container-section">
         <h2 className="section-title text-center mx-auto after:left-1/4">Skills & Expertise</h2>
         <p className="text-center text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-16">
-          A comprehensive overview of my technical skills and expertise in cybersecurity, development, and AI/ML technologies.
+          Tools and languages used across infrastructure, ML systems research, and developer tooling work.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {skillCategories.map((category, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className="card hover:shadow-lg transition-all"
             >
               <div className="flex items-center mb-6">
@@ -69,20 +45,14 @@ const Skills = () => {
                 <h3 className="text-2xl font-semibold">{category.title}</h3>
               </div>
 
-              <div className="space-y-5">
+              <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, skillIndex) => (
-                  <div key={skillIndex}>
-                    <div className="flex justify-between mb-1">
-                      <span className="font-medium text-gray-700 dark:text-gray-300">{skill.name}</span>
-                      <span className="text-gray-600 dark:text-gray-400">{skill.level}%</span>
-                    </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
-                      <div 
-                        className="bg-gradient-to-r from-primary-500 to-accent-500 h-2.5 rounded-full" 
-                        style={{ width: `${skill.level}%` }}
-                      ></div>
-                    </div>
-                  </div>
+                  <span
+                    key={skillIndex}
+                    className="px-3 py-1.5 bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-300 text-sm font-medium rounded-full"
+                  >
+                    {skill}
+                  </span>
                 ))}
               </div>
             </div>

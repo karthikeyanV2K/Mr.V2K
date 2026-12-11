@@ -1,67 +1,96 @@
 import { useState } from 'react';
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Github, LucideIcon, Database, Lock, Cpu, TerminalSquare, Network, Bot } from 'lucide-react';
+
+interface Project {
+  title: string;
+  subtitle: string;
+  description: string;
+  stack: string[];
+  category: 'infra' | 'ml' | 'security' | 'tools';
+  icon: LucideIcon;
+  liveLink?: string;
+  githubLink?: string;
+}
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('all');
-  
-  const projects = [
+
+  const projects: Project[] = [
     {
-      title: "Weblink Checker",
-      description: "Advanced URL phishing detection and website authenticity checker using machine learning algorithms and security APIs.",
-      image: "https://images.pexels.com/photos/5935794/pexels-photo-5935794.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-      technologies: ["Python", "Machine Learning", "Security APIs", "Flask"],
+      title: "Zero-Channel",
+      subtitle: "Peer-to-peer encrypted communication",
+      description: "Local-first P2P messaging platform with Ed25519 identities instead of centralized accounts, encrypted direct/mesh messaging, voice calls, native screen sharing, and burn-on-read file sharing. Published on the Microsoft Store.",
+      stack: ["Rust", "Ed25519", "WebRTC", "Docker"],
+      category: "infra",
+      icon: Lock,
+      liveLink: "https://zero-channel.afot.in"
+    },
+    {
+      title: "OverDrive-DB",
+      subtitle: "Embedded multi-model database",
+      description: "Embedded document database with SQL-style access and six engines (disk, memory, vector, time-series, graph, streaming), transactions, password-based encryption, and multi-language SDKs.",
+      stack: ["Rust", "SQL", "Multi-language SDKs", "CI/CD"],
+      category: "infra",
+      icon: Database,
+      githubLink: "https://github.com/ALL-FOR-ONE-TECH/OverDrive-DB_IncodeSDK"
+    },
+    {
+      title: "df_lite",
+      subtitle: "From-scratch language model research",
+      description: "Trained 43.7M- and 125.9M-parameter decoder-only Transformers on a matched 1.47B-token budget (RMSNorm, RoPE, SwiGLU, tied embeddings). Preregistered ablations investigating induction heads and repetitive generation.",
+      stack: ["Python", "PyTorch", "CUDA", "Distributed training"],
+      category: "ml",
+      icon: Cpu,
+      githubLink: "https://github.com/karthikeyanV2K/df_lite"
+    },
+    {
+      title: "DELTAKEEP",
+      subtitle: "Memory-efficient hybrid language model",
+      description: "96.1M-parameter hybrid model combining gated delta-rule retention with local attention and fixed-size inference state. Demonstrated 1M-token streaming at 0.72GB peak memory on a 6GB GPU.",
+      stack: ["PyTorch", "CUDA", "LoRA", "Sliding-window attention"],
+      category: "ml",
+      icon: Cpu,
+      githubLink: "https://github.com/karthikeyanV2K/deltakeep"
+    },
+    {
+      title: "Zero Trust Link (ZTL)",
+      subtitle: "Red-team / penetration-testing toolkit",
+      description: "Built as a commercial SaaS red-team product (rust-zlt core engine, ZTL-Max, Ztl-ai) implementing EDR-evasion research. After the SaaS venture wound down, released publicly as open-source pentest tooling.",
+      stack: ["Rust", "C", "Assembly", "OS internals"],
       category: "security",
-      liveLink: "#",
-      githubLink: "#"
+      icon: Network,
+      githubLink: "https://github.com/ALL-FOR-ONE-TECH/ZTL-Max"
     },
     {
-      title: "FaceAuth",
-      description: "Face recognition system for web-based login authentication using OpenCV and deep learning models.",
-      image: "https://images.pexels.com/photos/2036656/pexels-photo-2036656.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-      technologies: ["Python", "OpenCV", "TensorFlow", "React"],
-      category: "ai",
-      liveLink: "#",
-      githubLink: "#"
+      title: "AFOT-IDE",
+      subtitle: "Terminal-based IDE",
+      description: "Full terminal-based IDE with editor, file tree, and integrated run/debug — an early exploration of TUI-first developer tooling. Its terminal-UI architecture carried forward into later Rust TUI tooling.",
+      stack: ["Rust", "Terminal UI", "Cross-platform packaging"],
+      category: "tools",
+      icon: TerminalSquare,
+      githubLink: "https://github.com/ALL-FOR-ONE-TECH/AFOT_IDE"
     },
     {
-      title: "Product Lens",
-      description: "AI model to identify and describe objects using image features, built with advanced computer vision techniques.",
-      image: "https://images.pexels.com/photos/5473337/pexels-photo-5473337.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-      technologies: ["Python", "AI/ML", "Computer Vision", "API"],
-      category: "ai",
-      liveLink: "#",
-      githubLink: "#"
-    },
-    {
-      title: "Flipkart Scraper",
-      description: "Automated market analyzer and price tracker using web scraping and data analysis techniques.",
-      image: "https://images.pexels.com/photos/7654586/pexels-photo-7654586.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-      technologies: ["Python", "BeautifulSoup", "Data Analysis", "Automation"],
-      category: "automation",
-      liveLink: "#",
-      githubLink: "#"
-    },
-    {
-      title: "AFOT Platform",
-      description: "Comprehensive tech platform for automation tools and software services with integrated security features.",
-      image: "https://images.pexels.com/photos/8439094/pexels-photo-8439094.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-      technologies: ["React", "Node.js", "MongoDB", "Security"],
-      category: "web",
-      liveLink: "https://afot.in",
-      githubLink: "#"
+      title: "AFOT Agent",
+      subtitle: "Multi-provider AI coding agent",
+      description: "Extended Google's Apache-2.0 Gemini CLI with a custom OpenAI-compatible provider engine, local-model support, swarm orchestration, and interactive model selection. Upstream attribution documented.",
+      stack: ["TypeScript", "Node.js", "React Ink", "MCP"],
+      category: "tools",
+      icon: Bot,
+      githubLink: "https://github.com/karthikeyanV2K/Afot-agent"
     }
   ];
-  
+
   const filters = [
     { id: 'all', label: 'All Projects' },
+    { id: 'infra', label: 'Infrastructure' },
+    { id: 'ml', label: 'ML Research' },
     { id: 'security', label: 'Security' },
-    { id: 'ai', label: 'AI/ML' },
-    { id: 'automation', label: 'Automation' },
-    { id: 'web', label: 'Web Apps' }
+    { id: 'tools', label: 'Developer Tools' }
   ];
-  
-  const filteredProjects = activeFilter === 'all' 
-    ? projects 
+
+  const filteredProjects = activeFilter === 'all'
+    ? projects
     : projects.filter(project => project.category === activeFilter);
 
   return (
@@ -69,9 +98,9 @@ const Projects = () => {
       <div className="container-section">
         <h2 className="section-title text-center mx-auto after:left-1/4">My Projects</h2>
         <p className="text-center text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-10">
-          A showcase of my work in cybersecurity, AI/ML, and automation, demonstrating practical applications of technology.
+          Infrastructure, ML systems research, and developer tooling — shipped, trained, or released as open source.
         </p>
-        
+
         <div className="flex flex-wrap justify-center gap-3 mb-12">
           {filters.map(filter => (
             <button
@@ -87,55 +116,63 @@ const Projects = () => {
             </button>
           ))}
         </div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, index) => (
-            <div 
-              key={index}
-              className="card overflow-hidden group transition-all duration-300 hover:transform hover:-translate-y-2"
-            >
-              <div className="h-60 overflow-hidden">
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              
-              <div className="p-6">
-                <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">{project.description}</p>
-                
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {project.technologies.map((tech, i) => (
-                    <span 
-                      key={i} 
-                      className="px-3 py-1 bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 text-xs font-medium rounded-full"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+          {filteredProjects.map((project, index) => {
+            const Icon = project.icon;
+            return (
+              <div
+                key={index}
+                className="card overflow-hidden group transition-all duration-300 hover:transform hover:-translate-y-2 flex flex-col"
+              >
+                <div className="h-28 flex items-center justify-center bg-gradient-to-br from-primary-100 to-accent-100 dark:from-primary-900/30 dark:to-accent-900/30">
+                  <Icon className="h-12 w-12 text-primary-600 dark:text-primary-400" />
                 </div>
-                
-                <div className="flex space-x-4">
-                  <a 
-                    href={project.liveLink}
-                    className="flex items-center text-gray-800 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                  >
-                    <ExternalLink className="w-4 h-4 mr-1" />
-                    <span>Live Demo</span>
-                  </a>
-                  <a 
-                    href={project.githubLink}
-                    className="flex items-center text-gray-800 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                  >
-                    <Github className="w-4 h-4 mr-1" />
-                    <span>Source Code</span>
-                  </a>
+
+                <div className="p-6 flex flex-col flex-1">
+                  <h3 className="text-xl font-semibold mb-1">{project.title}</h3>
+                  <p className="text-sm font-medium text-primary-600 dark:text-primary-400 mb-3">{project.subtitle}</p>
+                  <p className="text-gray-600 dark:text-gray-400 mb-4 flex-1">{project.description}</p>
+
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {project.stack.map((tech, i) => (
+                      <span
+                        key={i}
+                        className="px-3 py-1 bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 text-xs font-medium rounded-full"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex space-x-4 mt-auto">
+                    {project.liveLink && (
+                      <a
+                        href={project.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center text-gray-800 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                      >
+                        <ExternalLink className="w-4 h-4 mr-1" />
+                        <span>Visit</span>
+                      </a>
+                    )}
+                    {project.githubLink && (
+                      <a
+                        href={project.githubLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center text-gray-800 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                      >
+                        <Github className="w-4 h-4 mr-1" />
+                        <span>Source</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -19,10 +19,10 @@ const Hero = () => {
               V V Karthikeyan
             </h1>
             <h2 className="text-2xl sm:text-3xl text-gray-700 dark:text-gray-300 mb-6 animate-slide-up" style={{ animationDelay: '0.2s' }}>
-              Founder & CEO – ALL FOR ONE TECH
+              Infrastructure Engineer & ML Systems Researcher
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-xl animate-slide-up" style={{ animationDelay: '0.4s' }}>
-              Cybersecurity and AI enthusiast building innovative solutions in security, AI, and data science. Passionate about protecting digital systems through ethical applications of technology.
+              Independent researcher and founder of ALL FOR ONE TECH (AFOT), building low-level systems, local-first products, and resource-efficient ML systems — from embedded databases to from-scratch transformer training.
             </p>
             <div className="flex flex-wrap gap-4 animate-slide-up" style={{ animationDelay: '0.6s' }}>
               <a href="#contact" className="btn btn-primary">

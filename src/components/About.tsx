@@ -8,16 +8,13 @@ const About = () => {
           <div>
             <h2 className="section-title">About Me</h2>
             <p className="text-lg text-gray-700 dark:text-gray-300 mt-8 mb-6">
-              Cybersecurity and AI enthusiast with a strong background in full-stack development, ethical hacking, and system automation. As the Founder of ALL FOR ONE TECH, I build innovative tools in security, AI, and data science.
+              Infrastructure engineer and independent researcher building low-level systems, local-first products, and resource-efficient ML systems. I founded ALL FOR ONE TECH (AFOT), leading architecture and engineering across databases, developer tooling, networking, and security research.
             </p>
             <p className="text-lg text-gray-700 dark:text-gray-300 mb-6">
-              Proficient in Python, JavaScript, and Bash scripting, I've developed real-time facial recognition apps, phishing protection tools, and scalable image-based AI solutions. My focus is on creating practical applications that enhance digital security and user experience.
+              My work spans embedded database engines (OverDrive-DB), peer-to-peer encrypted communication (Zero-Channel), and from-scratch transformer language model research (df_lite, DELTAKEEP) with distributed training and memory-efficient inference.
             </p>
             <p className="text-lg text-gray-700 dark:text-gray-300 mb-6">
-              I am passionate about ethical hacking and system automation, always seeking to learn and implement the latest technologies. My goal is to contribute to a safer digital world through innovative solutions.
-            </p>
-            <p className="text-lg text-gray-700 dark:text-gray-300 mb-6">
-              ⚠️ NOTE: The project below was created at a beginner level. It is just a demo project. My main project is in a private GitHub repository.
+              I'm currently looking for infrastructure engineering or R&D roles where I can build systems that run correctly, unattended, at scale.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -53,16 +50,10 @@ const About = () => {
               </div>
               <ul className="space-y-2 text-gray-700 dark:text-gray-300">
                 <li>
-                  <span className="font-medium">Degree:</span> B.E. Computer Science
+                  <span className="font-medium">Degree:</span> B.E. Computer Science & Engineering
                 </li>
                 <li>
-                  <span className="font-medium">University:</span> Panimalar Engineering College
-                </li>
-                <li>
-                  <span className="font-medium">Year:</span> 2021 - 2025
-                </li>
-                <li>
-                  <span className="font-medium">CGPA:</span> 7.2
+                  <span className="font-medium">University:</span> Panimalar Engineering College, Chennai
                 </li>
               </ul>
             </div>
@@ -98,10 +89,10 @@ const About = () => {
                 <h3 className="text-xl font-semibold">Interests</h3>
               </div>
               <ul className="space-y-2 text-gray-700 dark:text-gray-300">
-                <li>Cybersecurity</li>
-                <li>Artificial Intelligence</li>
-                <li>Ethical Hacking</li>
-                <li>System Automation</li>
+                <li>Systems & Infrastructure</li>
+                <li>ML Systems Research</li>
+                <li>Database Engines</li>
+                <li>Security Research</li>
               </ul>
             </div>
           </div>

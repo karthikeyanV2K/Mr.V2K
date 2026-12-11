@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Github, Linkedin, Globe } from 'lucide-react';
+import { Mail, Phone, MapPin, Github, Linkedin, Twitter } from 'lucide-react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -46,7 +46,7 @@ const Contact = () => {
       <div className="container-section">
         <h2 className="section-title text-center mx-auto after:left-1/4">Get In Touch</h2>
         <p className="text-center text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-16">
-          I'm always interested in hearing about new projects and opportunities in cybersecurity, AI, and software development.
+          I'm currently looking for infrastructure engineering and R&D roles — feel free to reach out about opportunities or my work.
         </p>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -107,19 +107,19 @@ const Contact = () => {
               >
                 <Github className="h-6 w-6 text-gray-700 dark:text-gray-300" />
               </a>
-              <a 
-                href="https://www.linkedin.com/company/all-for-one-tech" 
+              <a
+                href="https://www.linkedin.com/in/vv-karthikeyan-7304a2254/"
                 className="bg-white dark:bg-gray-800 p-3 rounded-full shadow-md hover:shadow-lg hover:-translate-y-1 transition-all"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-6 w-6 text-gray-700 dark:text-gray-300" />
               </a>
-              <a 
-                href="https://afot.in" 
+              <a
+                href="https://x.com/Mr__V2K"
                 className="bg-white dark:bg-gray-800 p-3 rounded-full shadow-md hover:shadow-lg hover:-translate-y-1 transition-all"
-                aria-label="Website"
+                aria-label="X (Twitter)"
               >
-                <Globe className="h-6 w-6 text-gray-700 dark:text-gray-300" />
+                <Twitter className="h-6 w-6 text-gray-700 dark:text-gray-300" />
               </a>
             </div>
           </div>
